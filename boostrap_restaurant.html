@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Bootstrap Responsive Demos — Restaurant & Travel Agency</title>
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <!-- Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet" />
+  <style>
+    :root{
+      --restaurant-accent:#b23a48; /* burgundy */
+      --travel-accent:#0d6efd; /* bootstrap primary */
+    }
+    /* Global helpers */
+    .hero {
+      position: relative;
+      min-height: 60vh;
+      background-size: cover;
+      background-position: center;
+      display: grid;
+      place-items: center;
+      color: #fff;
+      text-align: center;
+    }
+    .hero::after{
+      content: "";
+      position:absolute;inset:0;
+      background: linear-gradient(180deg, rgba(0,0,0,.5), rgba(0,0,0,.35));
+    }
+    .hero > .hero-content{ position: relative; z-index: 1; }
+
+    /* Section toggler ribbon */
+    .mode-switch{
+      position: sticky; top:0; z-index:1040; /* above navbars */
+      background: #111; color:#fff;
+    }
+    .mode-switch .btn-toggle.active{ opacity:1; }
+    .mode-switch .btn-toggle{ opacity:.7; }
+
+    /* Restaurant theme tweaks */
+    #restaurant .navbar{ border-bottom: 3px solid var(--restaurant-accent); }
+    #restaurant .btn-accent{ background: var(--restaurant-accent); color:#fff; }
+    #restaurant .price-badge{ background: var(--restaurant-accent); }
+
+    /* Travel theme tweaks */
+    #travel .navbar{ border-bottom: 3px solid var(--travel-accent); }
+
+    /* Footer */
+    footer a{ color: inherit; }
+
+    /* Small niceties */
+    .card-img-top{ height: 200px; object-fit: cover; }
+    .about-img{ width:100%; height:100%; object-fit: cover; border-radius: .75rem; }
+  </style>
+</head>
+<body>
+  <!-- Section switcher (stays on top) -->
+  <div class="mode-switch py-2">
+    <div class="container d-flex justify-content-center gap-2">
+      <button class="btn btn-sm btn-light btn-toggle active" data-target="#restaurant">
+        <i class="bi bi-egg-fried me-1"></i> Restaurant Demo
+      </button>
+      <button class="btn btn-sm btn-primary btn-toggle" data-target="#travel">
+        <i class="bi bi-airplane me-1"></i> Travel Agency Demo
+      </button>
+    </div>
+  </div>
+
+  <!-- ================= RESTAURANT ================= -->
+  <section id="restaurant" class="page-section">
+    <!-- Header / Navbar -->
+    <nav class="navbar navbar-expand-lg bg-body-tertiary">
+      <div class="container">
+        <a class="navbar-brand fw-bold" href="#">SavoryBite</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navRestaurant" aria-controls="navRestaurant" aria-expanded="false" aria-label="Toggle navigation">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navRestaurant">
+          <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+            <li class="nav-item"><a class="nav-link active" href="#restaurant-hero">Home</a></li>
+            <li class="nav-item"><a class="nav-link" href="#menu">Menu</a></li>
+            <li class="nav-item"><a class="nav-link" href="#about">About Us</a></li>
+            <li class="nav-item"><a class="nav-link" href="#restaurant-contact">Contact</a></li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Hero -->
+    <header id="restaurant-hero" class="hero" style="background-image:url('https://images.unsplash.com/photo-1540189549336-e6e99c3679fe?q=80&w=1600&auto=format&fit=crop');">
+      <div class="hero-content container">
+        <h1 class="display-4 fw-bold">Taste the Exceptional</h1>
+        <p class="lead mb-4">Artisan flavors, seasonal ingredients, unforgettable nights.</p>
+        <a href="#menu" class="btn btn-accent btn-lg shadow">Explore Menu</a>
+      </div>
+    </header>
+
+    <!-- Menu Section -->
+    <section id="menu" class="py-5">
+      <div class="container">
+        <div class="text-center mb-4">
+          <h2 class="fw-bold">Chef's Picks</h2>
+          <p class="text-muted">Crafted with love and the freshest ingredients.</p>
+        </div>
+        <div class="row g-4">
+          <!-- Item 1 -->
+          <div class="col-12 col-md-6 col-lg-4">
+            <div class="card h-100 shadow-sm">
+              <img src="https://images.unsplash.com/photo-1617191518005-d07b7e70c7bb?q=80&w=1200&auto=format&fit=crop" class="card-img-top" alt="Steak"/>
+              <div class="card-body d-flex flex-column">
+                <h5 class="card-title">Fire-Grilled Ribeye <span class="badge price-badge ms-2">₦18,500</span></h5>
+                <p class="card-text flex-grow-1">Juicy ribeye, herbed butter, roasted garlic, and charred asparagus.</p>
+                <a href="#restaurant-contact" class="btn btn-outline-dark mt-auto">Order/Reserve</a>
+              </div>
+            </div>
+          </div>
+          <!-- Item 2 -->
+          <div class="col-12 col-md-6 col-lg-4">
+            <div class="card h-100 shadow-sm">
+              <img src="https://images.unsplash.com/photo-1526312426976-593c442b6ca5?q=80&w=1200&auto=format&fit=crop" class="card-img-top" alt="Pasta"/>
+              <div class="card-body d-flex flex-column">
+                <h5 class="card-title">Truffle Alfredo <span class="badge price-badge ms-2">₦12,000</span></h5>
+                <p class="card-text flex-grow-1">Silky fettuccine tossed in truffle cream, parmesan, and fresh parsley.</p>
+                <a href="#restaurant-contact" class="btn btn-outline-dark mt-auto">Order/Reserve</a>
+              </div>
+            </div>
+          </div>
+          <!-- Item 3 -->
+          <div class="col-12 col-md-6 col-lg-4">
+            <div class="card h-100 shadow-sm">
+              <img src="https://images.unsplash.com/photo-1515003197210-e0cd71810b5f?q=80&w=1200&auto=format&fit=crop" class="card-img-top" alt="Salad"/>
+              <div class="card-body d-flex flex-column">
+                <h5 class="card-title">Mediterranean Bowl <span class="badge price-badge ms-2">₦8,500</span></h5>
+                <p class="card-text flex-grow-1">Roasted veggies, quinoa, feta, olives and citrus vinaigrette.</p>
+                <a href="#restaurant-contact" class="btn btn-outline-dark mt-auto">Order/Reserve</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- About Us -->
+    <section id="about" class="py-5 bg-light">
+      <div class="container">
+        <div class="row g-4 align-items-center">
+          <div class="col-12 col-md-6">
+            <img class="about-img" src="https://images.unsplash.com/photo-1526318472351-c75fcf070305?q=80&w=1400&auto=format&fit=crop" alt="Restaurant interior" />
+          </div>
+          <div class="col-12 col-md-6">
+            <h2 class="fw-bold mb-3">About SavoryBite</h2>
+            <p class="mb-3">Nestled in the heart of the city, SavoryBite blends contemporary cuisine with warm hospitality. Our chefs curate seasonal menus inspired by global flavors and local produce. Whether it's a cozy dinner or a celebratory feast, we promise a delightful culinary journey.</p>
+            <ul class="list-unstyled">
+              <li class="mb-2"><i class="bi bi-check2-circle text-success me-2"></i>Farm-fresh ingredients</li>
+              <li class="mb-2"><i class="bi bi-check2-circle text-success me-2"></i>Vegetarian & gluten-free options</li>
+              <li class="mb-2"><i class="bi bi-check2-circle text-success me-2"></i>Private dining & events</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="restaurant-contact" class="py-5">
+      <div class="container">
+        <div class="row g-4">
+          <div class="col-12 col-lg-6">
+            <h2 class="fw-bold mb-3">Get in touch</h2>
+            <p class="text-muted">Questions, reservations, or catering requests? Drop us a line.</p>
+            <form class="row g-3">
+              <div class="col-md-6">
+                <label class="form-label">Name</label>
+                <input type="text" class="form-control" placeholder="Jane Doe" required>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label">Email</label>
+                <input type="email" class="form-control" placeholder="jane@email.com" required>
+              </div>
+              <div class="col-12">
+                <label class="form-label">Message</label>
+                <textarea class="form-control" rows="4" placeholder="I'd like to reserve a table for 4..."></textarea>
+              </div>
+              <div class="col-12">
+                <button class="btn btn-accent">Submit</button>
+              </div>
+            </form>
+          </div>
+          <div class="col-12 col-lg-6">
+            <div class="ratio ratio-16x9 rounded overflow-hidden shadow-sm">
+              <iframe title="Map" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3976.861853373722!2d7.491302!3d9.05785!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x104e0a5f0b2f0c2b%3A0x6f8db!2sAbuja!5e0!3m2!1sen!2sNG!4v1700000000000" allowfullscreen="" loading="lazy"></iframe>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="py-4 bg-dark text-light">
+      <div class="container d-flex flex-column flex-md-row align-items-center justify-content-between gap-3">
+        <span>© <span id="yearR"></span> SavoryBite. All rights reserved.</span>
+        <div class="d-flex gap-3 fs-5">
+          <a href="#" aria-label="Facebook"><i class="bi bi-facebook"></i></a>
+          <a href="#" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
+          <a href="#" aria-label="Twitter"><i class="bi bi-twitter-x"></i></a>
+        </div>
+      </div>
+    </footer>
+  </section>
+
+  <!-- ================= TRAVEL AGENCY ================= -->
+  <section id="travel" class="page-section d-none">
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg bg-body-tertiary">
+      <div class="container">
+        <a class="navbar-brand fw-bold" href="#">Skyward Travels</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navTravel" aria-controls="navTravel" aria-expanded="false" aria-label="Toggle navigation">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navTravel">
+          <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+            <li class="nav-item"><a class="nav-link active" href="#travel-hero">Home</a></li>
+            <li class="nav-item"><a class="nav-link" href="#destinations">Destinations</a></li>
+            <li class="nav-item"><a class="nav-link" href="#tours">Tours</a></li>
+            <li class="nav-item"><a class="nav-link" href="#travel-contact">Contact</a></li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Hero -->
+    <header id="travel-hero" class="hero" style="background-image:url('https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?q=80&w=1600&auto=format&fit=crop');">
+      <div class="hero-content container">
+        <h1 class="display-4 fw-bold">Find Your Next Adventure</h1>
+        <p class="lead mb-4">Curated trips, handpicked stays, unforgettable memories.</p>
+        <a href="#destinations" class="btn btn-primary btn-lg shadow">Explore Destinations</a>
+      </div>
+    </header>
+
+    <!-- Destinations (Cards + Grid) -->
+    <section id="destinations" class="py-5">
+      <div class="container">
+        <div class="text-center mb-4">
+          <h2 class="fw-bold">Top Destinations</h2>
+          <p class="text-muted">Handpicked places you'll love.</p>
+        </div>
+        <div class="row g-4">
+          <!-- Card 1 -->
+          <div class="col-12 col-md-6 col-lg-4">
+            <div class="card h-100 shadow-sm">
+              <img src="https://images.unsplash.com/photo-1537996194471-e657df975ab4?q=80&w=1200&auto=format&fit=crop" class="card-img-top" alt="Santorini"/>
+              <div class="card-body d-flex flex-column">
+                <h5 class="card-title">Santorini, Greece</h5>
+                <p class="card-text flex-grow-1">Whitewashed villages, caldera sunsets, and Aegean charm.</p>
+                <a href="#tours" class="btn btn-outline-primary mt-auto">Learn More</a>
+              </div>
+            </div>
+          </div>
+          <!-- Card 2 -->
+          <div class="col-12 col-md-6 col-lg-4">
+            <div class="card h-100 shadow-sm">
+              <img src="https://images.unsplash.com/photo-1441974231531-c6227db76b6e?q=80&w=1200&auto=format&fit=crop" class="card-img-top" alt="Bali"/>
+              <div class="card-body d-flex flex-column">
+                <h5 class="card-title">Bali, Indonesia</h5>
+                <p class="card-text flex-grow-1">Lush rice terraces, serene temples, and surf-ready beaches.</p>
+                <a href="#tours" class="btn btn-outline-primary mt-auto">Learn More</a>
+              </div>
+            </div>
+          </div>
+          <!-- Card 3 -->
+          <div class="col-12 col-md-6 col-lg-4">
+            <div class="card h-100 shadow-sm">
+              <img src="https://images.unsplash.com/photo-1505764706515-aa95265c5abc?q=80&w=1200&auto=format&fit=crop" class="card-img-top" alt="Cape Town"/>
+              <div class="card-body d-flex flex-column">
+                <h5 class="card-title">Cape Town, South Africa</h5>
+                <p class="card-text flex-grow-1">Table Mountain views, coastline drives, and vibrant culture.</p>
+                <a href="#tours" class="btn btn-outline-primary mt-auto">Learn More</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tours (Accordion) -->
+    <section id="tours" class="py-5 bg-light">
+      <div class="container">
+        <div class="text-center mb-4">
+          <h2 class="fw-bold">Tour Packages</h2>
+          <p class="text-muted">Flexible options for every traveler.</p>
+        </div>
+        <div class="accordion" id="toursAccordion">
+          <div class="accordion-item">
+            <h2 class="accordion-header" id="tourOne">
+              <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne" aria-expanded="true" aria-controls="collapseOne">
+                Classic Europe — 10 Days
+              </button>
+            </h2>
+            <div id="collapseOne" class="accordion-collapse collapse show" aria-labelledby="tourOne" data-bs-parent="#toursAccordion">
+              <div class="accordion-body">
+                Explore Paris, Rome, and Barcelona with guided city tours and free days. <a href="#travel-contact" class="link-primary">View Details</a>
+              </div>
+            </div>
+          </div>
+          <div class="accordion-item">
+            <h2 class="accordion-header" id="tourTwo">
+              <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseTwo" aria-expanded="false" aria-controls="collapseTwo">
+                Tropical Escape — 7 Days
+              </button>
+            </h2>
+            <div id="collapseTwo" class="accordion-collapse collapse" aria-labelledby="tourTwo" data-bs-parent="#toursAccordion">
+              <div class="accordion-body">
+                Island-hopping, snorkeling, and beach resorts in Southeast Asia. <a href="#travel-contact" class="link-primary">View Details</a>
+              </div>
+            </div>
+          </div>
+          <div class="accordion-item">
+            <h2 class="accordion-header" id="tourThree">
+              <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseThree" aria-expanded="false" aria-controls="collapseThree">
+                African Safari — 8 Days
+              </button>
+            </h2>
+            <div id="collapseThree" class="accordion-collapse collapse" aria-labelledby="tourThree" data-bs-parent="#toursAccordion">
+              <div class="accordion-body">
+                Game drives, cultural tours, and luxury camps across East & Southern Africa. <a href="#travel-contact" class="link-primary">View Details</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact (Bootstrap Forms) -->
+    <section id="travel-contact" class="py-5">
+      <div class="container">
+        <div class="row g-4">
+          <div class="col-12 col-lg-6">
+            <h2 class="fw-bold mb-3">Plan Your Trip</h2>
+            <p class="text-muted">Tell us what you have in mind. We'll tailor it to you.</p>
+            <form class="row g-3">
+              <div class="col-md-6">
+                <label class="form-label">Name</label>
+                <input type="text" class="form-control" placeholder="John Doe" required>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label">Email</label>
+                <input type="email" class="form-control" placeholder="john@email.com" required>
+              </div>
+              <div class="col-12">
+                <label class="form-label">Destination of Interest</label>
+                <input type="text" class="form-control" placeholder="e.g., Santorini, Bali" />
+              </div>
+              <div class="col-12">
+                <label class="form-label">Message</label>
+                <textarea class="form-control" rows="4" placeholder="Dates, budget, preferences..."></textarea>
+              </div>
+              <div class="col-12">
+                <button class="btn btn-primary">Submit</button>
+              </div>
+            </form>
+          </div>
+          <div class="col-12 col-lg-6">
+            <div class="p-4 bg-body-tertiary rounded h-100">
+              <h5 class="fw-semibold">Why Skyward?</h5>
+              <ul class="mb-0">
+                <li>ATOL-protected partners & trusted local guides</li>
+                <li>Flexible payment plans</li>
+                <li>24/7 trip support</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="py-4 bg-dark text-light">
+      <div class="container d-flex flex-column flex-md-row align-items-center justify-content-between gap-3">
+        <span>© <span id="yearT"></span> Skyward Travels. All rights reserved.</span>
+        <div class="d-flex gap-3 fs-5">
+          <a href="#" aria-label="Facebook"><i class="bi bi-facebook"></i></a>
+          <a href="#" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
+          <a href="#" aria-label="Twitter"><i class="bi bi-twitter-x"></i></a>
+        </div>
+      </div>
+    </footer>
+  </section>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    // Year stamps
+    document.getElementById('yearR').textContent = new Date().getFullYear();
+    document.getElementById('yearT').textContent = new Date().getFullYear();
+
+    // Simple section toggler
+    const toggles = document.querySelectorAll('.btn-toggle');
+    const pages = ['#restaurant', '#travel'];
+    toggles.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const target = btn.getAttribute('data-target');
+        pages.forEach(sel => document.querySelector(sel).classList.toggle('d-none', sel !== target));
+        toggles.forEach(b => b.classList.toggle('active', b === btn));
+        // Scroll to top for the newly shown section
+        window.scrollTo({top:0, behavior:'smooth'});
+      });
+    });
+  </script>
+</body>
+</html>
